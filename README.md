@@ -2,7 +2,11 @@
 
 **Hyperlocal flood early-warning and resilient evacuation-support prototype with backend risk evaluation, offline last-known data, maps, and simulated emergency communications.**
 
+<<<<<<< HEAD
 FlashFlood is a portfolio project that demonstrates how current weather data, factor-driven simulated river telemetry, explainable risk evaluation, degraded/offline operation, and communication fallback logic can be combined into one emergency command-center workflow.
+=======
+FlashFlood is a portfolio project that demonstrates how current weather data, deterministic river telemetry, explainable risk evaluation, degraded/offline operation, and communication fallback logic can be combined into one emergency command-center workflow.
+>>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
 
 > **Prototype only:** FlashFlood is an academic software prototype. It is not an operational emergency-warning system. It does not send real SMS, contact emergency services, provide official flood boundaries, or guarantee warnings or delivery.
 
@@ -18,18 +22,30 @@ Flood-monitoring information can come from different sources such as weather dat
 | Frontend | React 19 + Vite 8 + Tailwind CSS 4 |
 | Backend | FastAPI + Pydantic |
 | Weather | Current/forecast rainfall from Open-Meteo |
+<<<<<<< HEAD
 | River data | Continuous telemetry computed from simulated factors |
+=======
+| River data | Deterministic simulated telemetry |
+>>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
 | Risk authority | FastAPI backend only |
 | Maps | Leaflet + OpenStreetMap |
 | Offline | IndexedDB + Service Worker + cached OSM tiles |
 | SMS | Local simulation only - no telecom provider |
 | Firebase | Firestore persistence + Firebase Cloud Messaging |
+<<<<<<< HEAD
 | Verification | Backend test suite + production frontend build |
+=======
+| Verification | 171 backend tests passed + production frontend build |
+>>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
 
 ## Key Features
 
 - **Explainable risk assessment** - combines rainfall, river level, river change, and discharge into a deterministic backend risk result with reasons and recommended action.
+<<<<<<< HEAD
 - **Weather + telemetry pipeline** - normalizes two-location Open-Meteo data and calculates continuous simulated river telemetry from rainfall, soil saturation, and dam-release factors.
+=======
+- **Weather + telemetry pipeline** - normalizes two-location Open-Meteo data and combines it with selectable simulated upstream river scenarios.
+>>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
 - **Emergency reporting prototype** - bounded categories and messages with backend validation and an explicit notice that it does not contact emergency services.
 - **Simulated SMS fallback** - RED-escalation demonstration path with generated message, timestamp, simulated recipient, and simulated delivery state. No real SMS is sent.
 - **Offline resilience** - last-known weather, telemetry, and risk can remain visible when live requests fail.
@@ -44,7 +60,11 @@ flowchart LR
     U[User] --> UI[React / Vite Command Center]
     UI --> API[FastAPI Backend]
     OM[Open-Meteo] --> W[Weather Service]
+<<<<<<< HEAD
     T[Simulated Flood Factors] --> TS[Telemetry Service]
+=======
+    T[Simulated River Telemetry] --> TS[Telemetry Service]
+>>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
     W --> API
     TS --> API
     API --> R[Risk Engine]
@@ -140,6 +160,7 @@ Details: [`docs/weather.md`](docs/weather.md)
 
 ### Telemetry
 
+<<<<<<< HEAD
 River telemetry is computed from adjustable demonstration factors:
 
 ```text
@@ -147,6 +168,15 @@ upstream rainfall + soil saturation + dam release
 ```
 
 Four scenario buttons apply quick factor presets:
+=======
+River telemetry is deterministic demonstration data from:
+
+```text
+UPSTREAM-DEMO-01
+```
+
+with four selectable scenarios:
+>>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
 
 ```text
 normal

@@ -14,7 +14,11 @@ class TelemetryScenario(str, Enum):
 
 class TelemetryRecord(BaseModel):
     timestamp: datetime = Field(
+<<<<<<< HEAD
         description="UTC timestamp when this simulated telemetry record was computed."
+=======
+        description="Fixed UTC timestamp for this simulated telemetry record."
+>>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
     )
 
     station_id: str = Field(
@@ -50,6 +54,7 @@ class TelemetryRecord(BaseModel):
 
     scenario: TelemetryScenario
 
+<<<<<<< HEAD
     rain_mm_h: float = Field(
         default=0.0,
         ge=0,
@@ -75,6 +80,8 @@ class TelemetryRecord(BaseModel):
         description="Normalized output of the demonstration factor model.",
     )
 
+=======
+>>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
     data_source: Literal["SIMULATED_DEMONSTRATION"] = (
         "SIMULATED_DEMONSTRATION"
     )

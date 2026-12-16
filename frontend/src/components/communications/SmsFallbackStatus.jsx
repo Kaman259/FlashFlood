@@ -67,7 +67,11 @@ export default function SmsFallbackStatus() {
         <div>
           <p className="section-label">SIMULATED SMS FALLBACK</p>
           <p className="mt-1 text-[11px] font-bold text-amber-200">
+<<<<<<< HEAD
             SIMULATION ONLY : NO REAL SMS SENT
+=======
+            SIMULATION ONLY — NO REAL SMS SENT
+>>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
           </p>
         </div>
       </div>
@@ -87,7 +91,11 @@ export default function SmsFallbackStatus() {
           <div className="grid gap-2 text-sm">
             <div className="communication-row">
               <span>Risk</span>
+<<<<<<< HEAD
               <strong>{event?.risk_level ?? ":"}</strong>
+=======
+              <strong>{event?.risk_level ?? "—"}</strong>
+>>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
             </div>
             <div className="communication-row">
               <span>Trigger</span>
@@ -95,19 +103,31 @@ export default function SmsFallbackStatus() {
             </div>
             <div className="communication-row">
               <span>Status</span>
+<<<<<<< HEAD
               <strong>{event?.delivery_status ?? ":"}</strong>
+=======
+              <strong>{event?.delivery_status ?? "—"}</strong>
+>>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
             </div>
             <div className="communication-row">
               <span>Time</span>
               <strong>
                 {event?.created_at
                   ? new Date(event.created_at).toLocaleString()
+<<<<<<< HEAD
                   : ":"}
+=======
+                  : "—"}
+>>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
               </strong>
             </div>
             <div className="communication-row">
               <span>Demo recipient</span>
+<<<<<<< HEAD
               <strong>{event?.recipient_reference ?? ":"}</strong>
+=======
+              <strong>{event?.recipient_reference ?? "—"}</strong>
+>>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
             </div>
 
             <div className="mt-3 border-l-2 border-amber-500 bg-amber-950/20 px-3 py-2">

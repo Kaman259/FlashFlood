@@ -1,17 +1,26 @@
 import "leaflet/dist/leaflet.css";
 
+<<<<<<< HEAD
 import L from "leaflet";
 import { useEffect, useRef, useState } from "react";
 
 import {
   Circle,
+=======
+import { useEffect, useState } from "react";
+
+import {
+>>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
   CircleMarker,
   MapContainer,
   Polygon,
   Popup,
   TileLayer,
   Tooltip,
+<<<<<<< HEAD
   useMap,
+=======
+>>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
 } from "react-leaflet";
 
 import {
@@ -59,6 +68,7 @@ const SHELTER_STYLE = {
   weight: 2,
 };
 
+<<<<<<< HEAD
 const LEVEL_FLOOR = { YELLOW: 0.25, ORANGE: 0.5, RED: 0.75 };
 const IMPACT_STYLE = {
   YELLOW: { color: "#facc15", label: "LOW" },
@@ -118,6 +128,8 @@ function MapView({ mode, outerKm }) {
   return null;
 }
 
+=======
+>>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
 function ReferencePoint({ location, style, tooltipClassName }) {
   return (
     <CircleMarker
@@ -166,10 +178,15 @@ function PrototypeShelter({ shelter }) {
   );
 }
 
+<<<<<<< HEAD
 export default function StudyAreaMap({ risk, telemetry, stale = false }) {
   const [online, setOnline] = useState(() => navigator.onLine);
   const [mode, setMode] = useState("overview");
   const impact = computeImpact(risk, telemetry);
+=======
+export default function StudyAreaMap() {
+  const [online, setOnline] = useState(() => navigator.onLine);
+>>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
 
   useEffect(() => {
     function handleOnline() {
@@ -201,6 +218,7 @@ export default function StudyAreaMap({ risk, telemetry, stale = false }) {
             not a real flood boundary or official shelter data.
           </p>
         </div>
+<<<<<<< HEAD
 
         <div className="flex flex-wrap items-center gap-2">
           <div className="map-toggle" role="group" aria-label="Map view">
@@ -271,6 +289,14 @@ export default function StudyAreaMap({ risk, telemetry, stale = false }) {
           </span>
         </div>
 
+=======
+        <span className="status-label text-slate-300">
+          {online ? "ONLINE MAP" : "OFFLINE — CACHED TILES IF AVAILABLE"}
+        </span>
+      </div>
+
+      <div className="panel-body">
+>>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
         <div className="study-map-frame">
           <MapContainer
             className="study-area-map"
@@ -284,8 +310,11 @@ export default function StudyAreaMap({ risk, telemetry, stale = false }) {
               maxZoom={19}
             />
 
+<<<<<<< HEAD
             <MapView mode={mode} outerKm={impact?.outerKm ?? null} />
 
+=======
+>>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
             <Polygon
               positions={PROTOTYPE_AFFECTED_AREA.positions}
               pathOptions={AFFECTED_AREA_STYLE}
@@ -301,6 +330,7 @@ export default function StudyAreaMap({ risk, telemetry, stale = false }) {
               </Popup>
             </Polygon>
 
+<<<<<<< HEAD
             {impact && (
               <>
                 <Circle
@@ -336,6 +366,8 @@ export default function StudyAreaMap({ risk, telemetry, stale = false }) {
               </>
             )}
 
+=======
+>>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
             <ReferencePoint
               location={STUDY_LOCATIONS.downstream}
               style={DOWNSTREAM_STYLE}
@@ -355,7 +387,11 @@ export default function StudyAreaMap({ risk, telemetry, stale = false }) {
         </div>
 
         <div
+<<<<<<< HEAD
           className="study-map-legend mt-3 grid gap-2 text-xs text-slate-400 sm:grid-cols-2 xl:grid-cols-5"
+=======
+          className="study-map-legend mt-3 grid gap-2 text-xs text-slate-400 sm:grid-cols-2 xl:grid-cols-4"
+>>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
           aria-label="Map legend"
         >
           <div className="study-map-reference">
@@ -372,6 +408,7 @@ export default function StudyAreaMap({ risk, telemetry, stale = false }) {
 
           <div className="study-map-reference">
             <span
+<<<<<<< HEAD
               className="study-map-reference-dot"
               style={{
                 borderColor: impact?.color ?? "#34d399",
@@ -389,6 +426,8 @@ export default function StudyAreaMap({ risk, telemetry, stale = false }) {
 
           <div className="study-map-reference">
             <span
+=======
+>>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
               className="study-map-reference-dot study-map-reference-dot-upstream"
               aria-hidden="true"
             />

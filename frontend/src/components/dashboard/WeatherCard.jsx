@@ -68,7 +68,11 @@ export default function WeatherCard({
                 : "border-red-600/60 text-red-200"
           }`}
         >
+<<<<<<< HEAD
           {lastKnown ? "LAST KNOWN : NOT LIVE" : humanizeStatus(weather?.status)}
+=======
+          {lastKnown ? "LAST KNOWN — NOT LIVE" : humanizeStatus(weather?.status)}
+>>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
         </span>
       </div>
 
@@ -121,7 +125,11 @@ export default function WeatherCard({
 
         {lastKnown && (
           <div className="mt-3 border-l-2 border-amber-500 bg-amber-950/20 px-3 py-2 text-xs leading-5 text-amber-100">
+<<<<<<< HEAD
             LAST KNOWN : NOT LIVE · Captured: {formatTime(freshness?.savedAt)}
+=======
+            LAST KNOWN — NOT LIVE · Captured: {formatTime(freshness?.savedAt)}
+>>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
           </div>
         )}
 

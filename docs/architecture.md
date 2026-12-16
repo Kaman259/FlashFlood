@@ -7,7 +7,11 @@ This document describes the architecture that currently exists in the repository
 ```mermaid
 flowchart TB
     OM[Open-Meteo Forecast API]
+<<<<<<< HEAD
     TEL[Factor-driven Simulated Telemetry]
+=======
+    TEL[Deterministic Simulated Telemetry]
+>>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
 
     subgraph BE[FastAPI Backend]
         W[Weather Service]
@@ -80,17 +84,27 @@ It:
 
 ### Telemetry Service
 
+<<<<<<< HEAD
 Telemetry is computed continuously from simulated rainfall, soil saturation,
 and dam-release factors. The latest factor values are stored in process memory.
+=======
+Telemetry is deterministic demonstration data.
+>>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
 
 The backend exposes:
 
 - `GET /api/telemetry/latest`
+<<<<<<< HEAD
 - `GET /api/telemetry/simulate?rain=...&saturation=...&dam=...`
 - `GET /api/telemetry/demo/{scenario}`
 
 The demo route applies a named quick factor preset. A fresh UTC timestamp is
 generated each time telemetry is computed.
+=======
+- `GET /api/telemetry/demo/{scenario}`
+
+The selected demo scenario is in process memory.
+>>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
 
 ### Risk Engine
 
@@ -176,7 +190,11 @@ Cached data is not used to produce a new offline risk result.
 - telemetry,
 - risk.
 
+<<<<<<< HEAD
 Each entry retains `savedAt`, which is used for `LAST KNOWN : NOT LIVE` presentation.
+=======
+Each entry retains `savedAt`, which is used for `LAST KNOWN — NOT LIVE` presentation.
+>>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
 
 ### Service Worker
 

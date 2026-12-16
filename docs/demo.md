@@ -23,12 +23,15 @@ npm run dev
 
 Open the Vite URL shown in the terminal.
 
+<<<<<<< HEAD
 The three telemetry sliders are simulated presentation inputs, so the demo
 works in dry weather. Change rainfall, soil saturation, and dam release to see
 the computed river level, rise rate, discharge, and backend risk assessment
 update together. The four scenario buttons apply quick factor presets. These
 inputs are illustrative, not calibrated hydrology.
 
+=======
+>>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
 For the free local SMS demo, use:
 
 Backend `.env`:
@@ -49,7 +52,11 @@ VITE_EMERGENCY_REPORTING_ENABLED=false
 
 Restart both development servers after changing environment files.
 
+<<<<<<< HEAD
 ## Demo 1 : Normal Conditions
+=======
+## Demo 1 — Normal Conditions
+>>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
 
 ### What to click
 
@@ -59,7 +66,11 @@ Select:
 NORMAL
 ```
 
+<<<<<<< HEAD
 or start from a fresh backend, where the simulator starts with low default factors.
+=======
+or start from a fresh backend, where the selected telemetry scenario defaults to normal.
+>>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
 
 ### What should appear
 
@@ -74,11 +85,19 @@ The frontend requests current weather + telemetry and asks the FastAPI backend f
 
 The frontend does not map `normal` directly to a risk label.
 
+<<<<<<< HEAD
 ## Demo 2 : Watch / Warning Conditions
 
 ### What to click
 
 Try the quick presets:
+=======
+## Demo 2 — Watch / Warning Conditions
+
+### What to click
+
+Try:
+>>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
 
 ```text
 WATCH
@@ -100,6 +119,7 @@ Weather still participates in the backend request, so the UI does not hard-code 
 
 A deterministic telemetry change flows through the real backend risk engine rather than a frontend-only animation.
 
+<<<<<<< HEAD
 ## Demo 3 : Critical Simulated Event
 
 ### What to click
@@ -107,6 +127,17 @@ A deterministic telemetry change flows through the real backend risk engine rath
 Make sure at least one lower-severity live assessment has already occurred,
 then select the `CRITICAL SURGE` factor preset or raise the sliders to high
 rainfall, saturation, and dam release values.
+=======
+## Demo 3 — Critical Simulated Event
+
+### What to click
+
+Make sure at least one lower-severity live assessment has already occurred, then select:
+
+```text
+CRITICAL SURGE
+```
+>>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
 
 ### What should appear
 
@@ -120,7 +151,11 @@ rainfall, saturation, and dam release values.
 
 A live risk transition is generated from the backend using the same risk engine used by every other scenario.
 
+<<<<<<< HEAD
 ## Demo 4 : Local Simulated SMS Fallback
+=======
+## Demo 4 — Local Simulated SMS Fallback
+>>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
 
 ### Before the demo
 
@@ -141,7 +176,11 @@ The panel is explicitly labelled:
 
 ```text
 SIMULATED SMS FALLBACK
+<<<<<<< HEAD
 SIMULATION ONLY : NO REAL SMS SENT
+=======
+SIMULATION ONLY — NO REAL SMS SENT
+>>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
 ```
 
 A successful local fallback demonstration shows:
@@ -159,7 +198,11 @@ The backend created a demonstration fallback record. No telecom service is calle
 
 Repeated RED polling does not create a new escalation event unless the live severity first falls and later rises again.
 
+<<<<<<< HEAD
 ## Demo 5 : Backend Failure / Degraded Mode
+=======
+## Demo 5 — Backend Failure / Degraded Mode
+>>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
 
 ### What to do
 
@@ -176,7 +219,11 @@ Refresh data
 - `Network: ONLINE`
 - `Backend: OFFLINE`
 - operating mode `DEGRADED`
+<<<<<<< HEAD
 - valid cached weather/telemetry/risk may remain visible as `LAST KNOWN : NOT LIVE`
+=======
+- valid cached weather/telemetry/risk may remain visible as `LAST KNOWN — NOT LIVE`
+>>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
 - captured timestamps remain the original IndexedDB `savedAt`.
 
 ### What this demonstrates
@@ -185,7 +232,11 @@ Browser connectivity and backend reachability are separate states.
 
 No stale data is silently presented as live.
 
+<<<<<<< HEAD
 ## Demo 6 : Browser Offline
+=======
+## Demo 6 — Browser Offline
+>>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
 
 ### What to do
 
@@ -202,7 +253,11 @@ Reload the application.
 - application shell still loads if previously cached,
 - operating mode `OFFLINE`,
 - last-known weather/telemetry/risk if previously cached,
+<<<<<<< HEAD
 - `LAST KNOWN : NOT LIVE` freshness labels,
+=======
+- `LAST KNOWN — NOT LIVE` freshness labels,
+>>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
 - prototype polygon and shelter overlays,
 - previously cached OSM tiles where available.
 
@@ -214,7 +269,11 @@ FlashFlood offers degraded display availability, not an offline decision engine.
 
 The browser does not calculate a new risk from cached data and does not trigger SMS/FCM from cached risk.
 
+<<<<<<< HEAD
 ## Demo 7 : Recovery
+=======
+## Demo 7 — Recovery
+>>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
 
 ### What to do
 
@@ -227,7 +286,11 @@ The browser does not calculate a new risk from cached data and does not trigger 
 - `Network: ONLINE`,
 - `Backend: ONLINE`,
 - `FULL ONLINE` after required live data returns,
+<<<<<<< HEAD
 - `LIVE` replaces `LAST KNOWN : NOT LIVE`,
+=======
+- `LIVE` replaces `LAST KNOWN — NOT LIVE`,
+>>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
 - map tiles resume normal network loading.
 
 ### What this demonstrates

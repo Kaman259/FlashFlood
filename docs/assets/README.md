@@ -6,12 +6,20 @@ Do not add generated, mocked, AI-created, or fabricated interface images.
 
 ## Recommended screenshots
 
+<<<<<<< HEAD
 1. **Main command center : FULL ONLINE**
+=======
+1. **Main command center — FULL ONLINE**
+>>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
    - Show dashboard, weather/telemetry/risk, map, and system status.
    - `command-center-online.png`
 
 2. **Critical risk state**
+<<<<<<< HEAD
    - Show `RED : DANGER`, risk score, warning reasons, and recommended action.
+=======
+   - Show `RED — DANGER`, risk score, warning reasons, and recommended action.
+>>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
    - `critical-risk.png`
 
 3. **Simulated SMS fallback**
@@ -27,7 +35,11 @@ Do not add generated, mocked, AI-created, or fabricated interface images.
    - `degraded-mode.png`
 
 6. **Browser OFFLINE with cached data**
+<<<<<<< HEAD
    - Show `OFFLINE`, `LAST KNOWN : NOT LIVE`, and captured timestamps.
+=======
+   - Show `OFFLINE`, `LAST KNOWN — NOT LIVE`, and captured timestamps.
+>>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
    - `offline-last-known.png`
 
 7. **Offline map with cached tiles**
