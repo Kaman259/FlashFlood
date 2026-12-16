@@ -1,26 +1,16 @@
 import unittest
-<<<<<<< HEAD
 from datetime import datetime, timezone
-=======
->>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
 
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
 from app.main import app
-<<<<<<< HEAD
 from app.models.risk import RiskLevel
 from app.models.telemetry import TelemetryRecord, TelemetryScenario
 from app.services.risk_service import evaluate_risk
 from app.services.telemetry_service import (
     SIMULATED_STATION_ID,
     factors_to_telemetry,
-=======
-from app.models.telemetry import TelemetryRecord, TelemetryScenario
-from app.services.telemetry_service import (
-    SCENARIO_RECORDS,
-    SIMULATED_STATION_ID,
->>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
     telemetry_simulator,
     telemetry_to_risk_request,
 )
@@ -50,39 +40,26 @@ class TelemetryTests(unittest.TestCase):
             TelemetryScenario.NORMAL
         )
 
-<<<<<<< HEAD
         self.assertEqual(record.rain_mm_h, 5.0)
         self.assertEqual(record.soil_saturation_percent, 20.0)
         self.assertEqual(record.dam_release_percent, 0.0)
         self.assertEqual(record.scenario, TelemetryScenario.NORMAL)
-=======
-        self.assertEqual(record.river_level_m, 1.20)
-        self.assertEqual(record.river_change_m_per_hour, 0.02)
-        self.assertEqual(record.upstream_discharge_m3_per_s, 100.0)
->>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
 
     def test_watch_scenario(self):
         record = telemetry_simulator.select_scenario(
             TelemetryScenario.WATCH
         )
 
-<<<<<<< HEAD
         self.assertEqual(record.rain_mm_h, 25.0)
         self.assertEqual(record.soil_saturation_percent, 50.0)
         self.assertEqual(record.dam_release_percent, 25.0)
         self.assertEqual(record.scenario, TelemetryScenario.WATCH)
-=======
-        self.assertEqual(record.river_level_m, 2.20)
-        self.assertEqual(record.river_change_m_per_hour, 0.15)
-        self.assertEqual(record.upstream_discharge_m3_per_s, 250.0)
->>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
 
     def test_moderate_surge_scenario(self):
         record = telemetry_simulator.select_scenario(
             TelemetryScenario.MODERATE_SURGE
         )
 
-<<<<<<< HEAD
         self.assertEqual(record.rain_mm_h, 50.0)
         self.assertEqual(record.soil_saturation_percent, 70.0)
         self.assertEqual(record.dam_release_percent, 30.0)
@@ -90,18 +67,12 @@ class TelemetryTests(unittest.TestCase):
             record.scenario,
             TelemetryScenario.MODERATE_SURGE,
         )
-=======
-        self.assertEqual(record.river_level_m, 3.20)
-        self.assertEqual(record.river_change_m_per_hour, 0.35)
-        self.assertEqual(record.upstream_discharge_m3_per_s, 500.0)
->>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
 
     def test_critical_surge_scenario(self):
         record = telemetry_simulator.select_scenario(
             TelemetryScenario.CRITICAL_SURGE
         )
 
-<<<<<<< HEAD
         self.assertEqual(record.rain_mm_h, 70.0)
         self.assertEqual(record.soil_saturation_percent, 90.0)
         self.assertEqual(record.dam_release_percent, 60.0)
@@ -119,16 +90,6 @@ class TelemetryTests(unittest.TestCase):
             ),
             2.0,
         )
-=======
-        self.assertEqual(record.river_level_m, 4.40)
-        self.assertEqual(record.river_change_m_per_hour, 0.75)
-        self.assertEqual(record.upstream_discharge_m3_per_s, 900.0)
-
-    def test_fields_and_demo_source(self):
-        record = SCENARIO_RECORDS[TelemetryScenario.NORMAL]
-
-        self.assertEqual(record.station_id, SIMULATED_STATION_ID)
->>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
         self.assertEqual(
             record.data_source,
             "SIMULATED_DEMONSTRATION",
@@ -144,7 +105,6 @@ class TelemetryTests(unittest.TestCase):
             float,
         )
 
-<<<<<<< HEAD
     def test_factors_produce_continuous_telemetry_with_current_timestamp(self):
         record = factors_to_telemetry(45.0, 70.0, 30.0)
 
@@ -191,18 +151,6 @@ class TelemetryTests(unittest.TestCase):
                     forecast_rainfall_intensity_mm_per_hour=0.0,
                 )
                 self.assertEqual(evaluate_risk(request).risk_level, expected)
-=======
-    def test_scenario_output_is_deterministic(self):
-        first = telemetry_simulator.select_scenario(
-            TelemetryScenario.MODERATE_SURGE
-        )
-
-        second = telemetry_simulator.select_scenario(
-            TelemetryScenario.MODERATE_SURGE
-        )
-
-        self.assertEqual(first, second)
->>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
 
     def test_invalid_values_are_rejected(self):
         invalid_cases = [
@@ -254,22 +202,12 @@ class TelemetryTests(unittest.TestCase):
                 scenario=TelemetryScenario.NORMAL,
             )
 
-<<<<<<< HEAD
     def test_latest_endpoint_returns_current_computed_telemetry(self):
-=======
-    def test_latest_endpoint_returns_current_scenario(self):
->>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
         telemetry_simulator.select_scenario(
             TelemetryScenario.WATCH
         )
 
-<<<<<<< HEAD
         response = self.client.get("/api/telemetry/latest")
-=======
-        response = self.client.get(
-            "/api/telemetry/latest"
-        )
->>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
 
         self.assertEqual(response.status_code, 200)
         self.assertEqual(
@@ -277,7 +215,6 @@ class TelemetryTests(unittest.TestCase):
             "watch",
         )
         self.assertEqual(
-<<<<<<< HEAD
             response.json()["rain_mm_h"],
             25.0,
         )
@@ -307,16 +244,6 @@ class TelemetryTests(unittest.TestCase):
                 )
                 self.assertEqual(response.status_code, 422)
 
-=======
-            response.json()["river_level_m"],
-            2.2,
-        )
-        self.assertEqual(
-            response.json()["upstream_discharge_m3_per_s"],
-            250.0,
-        )
-
->>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
     def test_demo_scenario_endpoint(self):
         response = self.client.get(
             "/api/telemetry/demo/critical-surge"
@@ -331,21 +258,8 @@ class TelemetryTests(unittest.TestCase):
             "critical-surge",
         )
         self.assertEqual(
-<<<<<<< HEAD
             body["dam_release_percent"],
             60.0,
-=======
-            body["river_level_m"],
-            4.4,
-        )
-        self.assertEqual(
-            body["river_change_m_per_hour"],
-            0.75,
-        )
-        self.assertEqual(
-            body["upstream_discharge_m3_per_s"],
-            900.0,
->>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
         )
 
     def test_invalid_scenario_endpoint_is_rejected(self):

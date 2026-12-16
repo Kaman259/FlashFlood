@@ -52,11 +52,7 @@ function freshnessLabel(entry) {
   }
 
   if (entry?.mode === "LAST_KNOWN") {
-<<<<<<< HEAD
     return `Last known : not live · Captured ${formatTimestamp(entry.savedAt)}`;
-=======
-    return `Last known — not live · Captured ${formatTimestamp(entry.savedAt)}`;
->>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
   }
 
   return "Unavailable";

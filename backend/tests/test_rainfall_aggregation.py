@@ -2,10 +2,6 @@ import unittest
 from datetime import datetime, timezone
 
 from app.models.risk import RiskLevel
-<<<<<<< HEAD
-=======
-from app.models.telemetry import TelemetryScenario
->>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
 from app.models.weather import (
     LocationWeatherData,
     WeatherCoverageStatus,
@@ -18,15 +14,11 @@ from app.services.rainfall_aggregation_service import (
     weather_snapshot_to_risk_request,
 )
 from app.services.risk_service import evaluate_risk
-<<<<<<< HEAD
 from app.services.telemetry_service import factors_to_telemetry
 
 
 NORMAL_TELEMETRY = factors_to_telemetry(5.0, 20.0, 0.0)
 CRITICAL_TELEMETRY = factors_to_telemetry(70.0, 90.0, 60.0)
-=======
-from app.services.telemetry_service import SCENARIO_RECORDS
->>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
 
 
 def available(
@@ -261,11 +253,7 @@ class RainfallAggregationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             weather_snapshot_to_risk_request(
                 snapshot,
-<<<<<<< HEAD
                 NORMAL_TELEMETRY,
-=======
-                SCENARIO_RECORDS[TelemetryScenario.NORMAL],
->>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
             )
 
     def test_upstream_live_55_drives_red_rainfall(self):
@@ -284,11 +272,7 @@ class RainfallAggregationTests(unittest.TestCase):
 
         request = weather_snapshot_to_risk_request(
             snapshot,
-<<<<<<< HEAD
             NORMAL_TELEMETRY,
-=======
-            SCENARIO_RECORDS[TelemetryScenario.NORMAL],
->>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
         )
         result = evaluate_risk(request)
 
@@ -314,11 +298,7 @@ class RainfallAggregationTests(unittest.TestCase):
 
         request = weather_snapshot_to_risk_request(
             snapshot,
-<<<<<<< HEAD
             NORMAL_TELEMETRY,
-=======
-            SCENARIO_RECORDS[TelemetryScenario.NORMAL],
->>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
         )
         result = evaluate_risk(request)
 
@@ -344,11 +324,7 @@ class RainfallAggregationTests(unittest.TestCase):
 
         request = weather_snapshot_to_risk_request(
             snapshot,
-<<<<<<< HEAD
             NORMAL_TELEMETRY,
-=======
-            SCENARIO_RECORDS[TelemetryScenario.NORMAL],
->>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
         )
         result = evaluate_risk(request)
 
@@ -378,11 +354,7 @@ class RainfallAggregationTests(unittest.TestCase):
 
         request = weather_snapshot_to_risk_request(
             snapshot,
-<<<<<<< HEAD
             CRITICAL_TELEMETRY,
-=======
-            SCENARIO_RECORDS[TelemetryScenario.CRITICAL_SURGE],
->>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
         )
         result = evaluate_risk(request)
 

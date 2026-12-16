@@ -51,7 +51,6 @@ export async function selectTelemetryScenario(scenario) {
   return response.data;
 }
 
-<<<<<<< HEAD
 export async function simulateTelemetryFactors(factors) {
   const response = await apiClient.get("/api/telemetry/simulate", {
     params: {
@@ -63,8 +62,6 @@ export async function simulateTelemetryFactors(factors) {
   return response.data;
 }
 
-=======
->>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
 export async function fetchWeatherSnapshot() {
   try {
     const response = await apiClient.get("/api/weather");

@@ -12,23 +12,17 @@ import {
   fetchWeatherSnapshot,
   getApiErrorMessage,
   selectTelemetryScenario,
-<<<<<<< HEAD
   simulateTelemetryFactors,
-=======
->>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
 } from "../services/api.js";
 
 const DEFAULT_REFRESH_INTERVAL_MS = 60000;
 const MIN_REFRESH_INTERVAL_MS = 15000;
-<<<<<<< HEAD
 const FACTOR_DEBOUNCE_MS = 300;
 const DEFAULT_FACTORS = {
   rain_mm_h: 0,
   soil_saturation_percent: 20,
   dam_release_percent: 0,
 };
-=======
->>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
 const VALID_RISK_LEVELS = new Set(["GREEN", "YELLOW", "ORANGE", "RED"]);
 const VALID_COVERAGE = new Set(["FULL", "PARTIAL", "UNAVAILABLE"]);
 
@@ -49,7 +43,6 @@ function isFiniteNumber(value) {
   return typeof value === "number" && Number.isFinite(value);
 }
 
-<<<<<<< HEAD
 function factorsFromTelemetry(telemetry) {
   return {
     rain_mm_h: isFiniteNumber(telemetry?.rain_mm_h)
@@ -73,9 +66,6 @@ function isValidTelemetry(telemetry) {
     ["dam_release_percent", 0, 100],
   ];
 
-=======
-function isValidTelemetry(telemetry) {
->>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
   return Boolean(
     telemetry &&
       isFiniteNumber(telemetry.river_level_m) &&
@@ -85,7 +75,6 @@ function isValidTelemetry(telemetry) {
       telemetry.upstream_discharge_m3_per_s >= 0 &&
       typeof telemetry.station_id === "string" &&
       telemetry.station_id.length > 0 &&
-<<<<<<< HEAD
       telemetry.station_id.length <= 100 &&
       factors.every(
         ([key, minimum, maximum]) =>
@@ -98,9 +87,6 @@ function isValidTelemetry(telemetry) {
         (isFiniteNumber(telemetry.stress_index) &&
           telemetry.stress_index >= 0 &&
           telemetry.stress_index <= 1)),
-=======
-      telemetry.station_id.length <= 100,
->>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
   );
 }
 
@@ -176,11 +162,7 @@ async function loadValidatedLastKnown(key, validator) {
 }
 
 function lastKnownStatus(label, savedAt) {
-<<<<<<< HEAD
   return `LIVE ${label} UNAVAILABLE. LAST KNOWN : NOT LIVE. Captured: ${formatSavedAt(
-=======
-  return `LIVE ${label} UNAVAILABLE. LAST KNOWN — NOT LIVE. Captured: ${formatSavedAt(
->>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
     savedAt,
   )}.`;
 }
@@ -254,11 +236,7 @@ export function useCommandCenterData() {
   const [initialLoading, setInitialLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [scenarioLoading, setScenarioLoading] = useState(false);
-<<<<<<< HEAD
   const [factors, setFactors] = useState(DEFAULT_FACTORS);
-=======
-  const [selectedScenario, setSelectedScenario] = useState("normal");
->>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
   const [lastUpdated, setLastUpdated] = useState(null);
   const [riskAssessedAt, setRiskAssessedAt] = useState(null);
 
@@ -306,13 +284,10 @@ export function useCommandCenterData() {
   const refreshInFlight = useRef(false);
   const weatherLiveRef = useRef(false);
   const telemetryLiveRef = useRef(false);
-<<<<<<< HEAD
   const telemetryMutationRevision = useRef(0);
   const telemetryMutationTimer = useRef(null);
   const telemetryMutationQueue = useRef(Promise.resolve());
   const pendingTelemetryMutations = useRef(0);
-=======
->>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
 
   const loadCachedRiskForDisplay = useCallback(async (fallbackMessage) => {
     const cached = await loadValidatedLastKnown(
@@ -389,10 +364,7 @@ export function useCommandCenterData() {
       }
 
       refreshInFlight.current = true;
-<<<<<<< HEAD
       const mutationRevisionAtStart = telemetryMutationRevision.current;
-=======
->>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
 
       if (initial) {
         setInitialLoading(true);
@@ -474,7 +446,6 @@ export function useCommandCenterData() {
           setFreshnessEntry("telemetry", "LIVE");
 
           setTelemetry(nextTelemetry);
-<<<<<<< HEAD
           if (
             telemetryMutationRevision.current === mutationRevisionAtStart &&
             telemetryMutationTimer.current === null &&
@@ -482,9 +453,6 @@ export function useCommandCenterData() {
           ) {
             setFactors(factorsFromTelemetry(nextTelemetry));
           }
-=======
-          setSelectedScenario(nextTelemetry.scenario ?? "normal");
->>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
           setErrors((current) => ({ ...current, telemetry: null }));
 
           await saveValidatedLastKnown(
@@ -507,17 +475,12 @@ export function useCommandCenterData() {
               cachedTelemetry.savedAt,
             );
 
-<<<<<<< HEAD
             if (
               telemetryMutationRevision.current === mutationRevisionAtStart &&
               telemetryMutationTimer.current === null &&
               pendingTelemetryMutations.current === 0
             ) {
               setFactors(factorsFromTelemetry(cachedTelemetry.data));
-=======
-            if (cachedTelemetry.data.scenario) {
-              setSelectedScenario(cachedTelemetry.data.scenario);
->>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
             }
 
             setErrors((current) => ({
@@ -545,7 +508,6 @@ export function useCommandCenterData() {
 
         // Only current successful API responses are eligible to create a new
         // authoritative risk assessment. Cached weather/telemetry are display-only.
-<<<<<<< HEAD
         if (
           telemetryMutationRevision.current === mutationRevisionAtStart &&
           telemetryMutationTimer.current === null &&
@@ -553,9 +515,6 @@ export function useCommandCenterData() {
         ) {
           await evaluateWithData(nextWeather, nextTelemetry);
         }
-=======
-        await evaluateWithData(nextWeather, nextTelemetry);
->>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
         setLastUpdated(new Date());
       } finally {
         refreshInFlight.current = false;
@@ -566,7 +525,6 @@ export function useCommandCenterData() {
     [evaluateWithData, setFreshnessEntry],
   );
 
-<<<<<<< HEAD
   const applyTelemetryMutation = useCallback(
     async (request, revision, fallbackMessage) => {
       pendingTelemetryMutations.current += 1;
@@ -629,64 +587,11 @@ export function useCommandCenterData() {
     },
     [
       evaluateWithData,
-=======
-  const changeScenario = useCallback(
-    async (scenario) => {
-      const previousScenario = telemetry?.scenario ?? selectedScenario;
-
-      setScenarioLoading(true);
-
-      try {
-        const nextTelemetry = await selectTelemetryScenario(scenario);
-
-        if (!isValidTelemetry(nextTelemetry)) {
-          throw new Error("INVALID_TELEMETRY_RESPONSE");
-        }
-
-        telemetryLiveRef.current = true;
-        setFreshnessEntry("telemetry", "LIVE");
-
-        setTelemetry(nextTelemetry);
-        setSelectedScenario(nextTelemetry.scenario ?? scenario);
-        setErrors((current) => ({ ...current, telemetry: null }));
-
-        await saveValidatedLastKnown(
-          "telemetry",
-          nextTelemetry,
-        );
-
-        await evaluateWithData(
-          weatherLiveRef.current ? weather : null,
-          nextTelemetry,
-        );
-        setLastUpdated(new Date());
-      } catch (error) {
-        setSelectedScenario(previousScenario);
-        setErrors((current) => ({
-          ...current,
-          telemetry:
-            error?.message === "INVALID_TELEMETRY_RESPONSE"
-              ? "The backend returned invalid telemetry data."
-              : getApiErrorMessage(
-                  error,
-                  "Could not change the telemetry demo scenario.",
-                ),
-        }));
-      } finally {
-        setScenarioLoading(false);
-      }
-    },
-    [
-      evaluateWithData,
-      selectedScenario,
-      telemetry?.scenario,
->>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
       weather,
       setFreshnessEntry,
     ],
   );
 
-<<<<<<< HEAD
   const changeScenario = useCallback((scenario) => {
     if (telemetryMutationTimer.current !== null) {
       window.clearTimeout(telemetryMutationTimer.current);
@@ -727,8 +632,6 @@ export function useCommandCenterData() {
     }
   }, []);
 
-=======
->>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
   useEffect(() => {
     const handleOnline = () => {
       setBrowserOnline(true);
@@ -761,13 +664,10 @@ export function useCommandCenterData() {
     return () => window.clearInterval(intervalId);
   }, [refresh, refreshIntervalMs]);
 
-<<<<<<< HEAD
   useEffect(() => clearTelemetryMutationTimer, [
     clearTelemetryMutationTimer,
   ]);
 
-=======
->>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
   return {
     weather,
     telemetry,
@@ -778,11 +678,7 @@ export function useCommandCenterData() {
     initialLoading,
     refreshing,
     scenarioLoading,
-<<<<<<< HEAD
     factors,
-=======
-    selectedScenario,
->>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
     lastUpdated,
     riskAssessedAt,
     errors,
@@ -795,9 +691,6 @@ export function useCommandCenterData() {
     ),
     refresh,
     changeScenario,
-<<<<<<< HEAD
     changeFactors,
-=======
->>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
   };
 }

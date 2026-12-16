@@ -75,14 +75,11 @@ def get_weather() -> WeatherSnapshot | JSONResponse:
         downstream=downstream,
     )
 
-<<<<<<< HEAD
     snapshot = aggregate_weather(
         upstream=upstream,
         downstream=downstream,
     )
 
-=======
->>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
     if snapshot.coverage_status == WeatherCoverageStatus.UNAVAILABLE:
         return JSONResponse(
             status_code=503,

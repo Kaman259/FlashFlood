@@ -42,11 +42,7 @@ export default function EmergencyReportPanel() {
         <div>
           <p className="section-label">EMERGENCY REPORTING</p>
           <p className="mt-1 text-[11px] font-bold text-slate-300">
-<<<<<<< HEAD
             Prototype only : this does not contact emergency services.
-=======
-            Prototype only — this does not contact emergency services.
->>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
           </p>
         </div>
       </div>

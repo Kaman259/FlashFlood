@@ -43,11 +43,7 @@ export default function RiverTelemetryCard({ telemetry, error, freshness }) {
         </div>
 
         <span className="status-label border-amber-500/60 text-amber-100">
-<<<<<<< HEAD
           {lastKnown ? "LAST KNOWN : NOT LIVE" : "SIMULATED TELEMETRY"}
-=======
-          {lastKnown ? "LAST KNOWN — NOT LIVE" : "SIMULATED TELEMETRY"}
->>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
         </span>
       </div>
 
@@ -108,11 +104,7 @@ export default function RiverTelemetryCard({ telemetry, error, freshness }) {
 
         {lastKnown && (
           <div className="mt-3 border-l-2 border-amber-500 bg-amber-950/20 px-3 py-2 text-xs leading-5 text-amber-100">
-<<<<<<< HEAD
             LAST KNOWN : NOT LIVE · Captured: {formatTimestamp(freshness?.savedAt)}
-=======
-            LAST KNOWN — NOT LIVE · Captured: {formatTimestamp(freshness?.savedAt)}
->>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
           </div>
         )}
       </div>
