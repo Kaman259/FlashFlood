@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 
@@ -62,11 +61,7 @@ body,
 }
 
 html {
-<<<<<<< HEAD
-  background: var(--page);
-=======
   background: #070b12;
->>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
 }
 
 body {

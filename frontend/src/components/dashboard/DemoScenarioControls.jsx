@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 const FACTOR_CONTROLS = [
   {
     key: "rain_mm_h",
@@ -23,8 +22,6 @@ const FACTOR_CONTROLS = [
   },
 ];
 
-=======
->>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
 const SCENARIOS = [
   { value: "normal", label: "NORMAL" },
   { value: "watch", label: "WATCH" },
@@ -32,7 +29,6 @@ const SCENARIOS = [
   { value: "critical-surge", label: "CRITICAL SURGE" },
 ];
 
-<<<<<<< HEAD
 function humanizeScenario(value) {
   if (!value) return "RISK UNAVAILABLE";
   return String(value).toUpperCase();
@@ -45,12 +41,6 @@ export default function DemoScenarioControls({
   loading,
   onFactorsChange,
   onScenarioChange,
-=======
-export default function DemoScenarioControls({
-  selectedScenario,
-  loading,
-  onChange,
->>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
 }) {
   return (
     <section className="panel">
@@ -58,11 +48,7 @@ export default function DemoScenarioControls({
         <div>
           <p className="section-label">Demonstration controls</p>
           <h2 className="mt-1 text-base font-bold text-slate-100">
-<<<<<<< HEAD
             Simulated flood drivers
-=======
-            Simulated river scenario
->>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
           </h2>
         </div>
         <span className="status-label border-amber-500/50 text-amber-200">
@@ -72,7 +58,6 @@ export default function DemoScenarioControls({
 
       <div className="panel-body">
         <p className="max-w-4xl text-sm leading-6 text-slate-400">
-<<<<<<< HEAD
           Adjust the simulated rainfall, soil saturation, and reservoir release.
           The backend computes continuous river telemetry from these factors;
           this demonstration model is not calibrated hydrology.
@@ -153,40 +138,18 @@ export default function DemoScenarioControls({
         >
           {SCENARIOS.map((scenario) => {
             const active = telemetry?.scenario === scenario.value;
-=======
-          Select a river telemetry scenario. Weather remains unchanged and the
-          dashboard requests a fresh result from the backend risk engine.
-        </p>
-
-        <div
-          className="mt-4 grid gap-2 sm:grid-cols-2 xl:grid-cols-4"
-          role="group"
-          aria-label="Telemetry demonstration scenario"
-        >
-          {SCENARIOS.map((scenario) => {
-            const active = selectedScenario === scenario.value;
->>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
 
             return (
               <button
                 key={scenario.value}
                 type="button"
-<<<<<<< HEAD
                 onClick={() => onScenarioChange(scenario.value)}
                 disabled={loading}
-=======
-                disabled={loading}
-                onClick={() => onChange(scenario.value)}
->>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
                 aria-pressed={active}
                 className={`demo-button ${active ? "demo-button-active" : ""}`}
               >
                 <span className="demo-button-state">
-<<<<<<< HEAD
                   {active ? "ACTIVE PRESET" : "APPLY PRESET"}
-=======
-                  {active ? "SELECTED" : "SELECT SCENARIO"}
->>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
                 </span>
                 <span className="demo-button-label">{scenario.label}</span>
               </button>
@@ -196,18 +159,10 @@ export default function DemoScenarioControls({
 
         {loading && (
           <p className="mt-3 text-xs font-semibold uppercase tracking-[0.12em] text-sky-300">
-<<<<<<< HEAD
             Updating simulated telemetry and requesting a backend risk result...
-=======
-            Updating telemetry and requesting a new backend risk assessment...
->>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
           </p>
         )}
       </div>
     </section>
   );
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> 2b6fa3c94e2bb81361281b25d9918fed6a48e8ee
