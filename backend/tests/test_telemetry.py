@@ -109,7 +109,7 @@ class TelemetryTests(unittest.TestCase):
         record = factors_to_telemetry(45.0, 70.0, 30.0)
 
         self.assertEqual(record.scenario, TelemetryScenario.WATCH)
-        self.assertEqual(record.river_level_m, 2.68)
+        self.assertEqual(record.river_level_m, 91.27)
         self.assertEqual(record.river_change_m_per_hour, 0.25)
         self.assertEqual(record.upstream_discharge_m3_per_s, 509.1)
         self.assertAlmostEqual(record.stress_index, 0.46640625)
@@ -232,7 +232,7 @@ class TelemetryTests(unittest.TestCase):
         body = response.json()
         self.assertEqual(body["scenario"], "moderate-surge")
         self.assertEqual(body["stress_index"], 0.5065625)
-        self.assertEqual(body["river_level_m"], 2.82)
+        self.assertEqual(body["river_level_m"], 91.43)
         self.assertEqual(body["river_change_m_per_hour"], 0.29)
         self.assertEqual(body["upstream_discharge_m3_per_s"], 546.0)
 

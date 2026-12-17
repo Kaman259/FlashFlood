@@ -127,9 +127,9 @@ class RiskEndpointTests(unittest.TestCase):
 
     def test_exact_river_level_boundaries(self):
         cases = [
-            (2.0, "YELLOW", 25),
-            (3.0, "ORANGE", 50),
-            (4.0, "RED", 75),
+            (90.40, "YELLOW", 25),
+            (91.40, "ORANGE", 50),
+            (92.40, "RED", 75),
         ]
 
         for river_level, level, score in cases:
@@ -268,7 +268,7 @@ class RiskEndpointTests(unittest.TestCase):
 
     def test_response_schema(self):
         response = self.post_risk(
-            35.0, 10.0, 3.2, 0.20, 100.0
+            35.0, 10.0, 91.43, 0.20, 100.0
         )
 
         self.assertEqual(response.status_code, 200)

@@ -22,7 +22,7 @@ class RiskNotificationIntegrationTests(unittest.TestCase):
         self.payload = {
             "live_rainfall_intensity_mm_per_hour": 35.0,
             "forecast_rainfall_intensity_mm_per_hour": 10.0,
-            "river_level_m": 3.2,
+            "river_level_m": 91.43,
             "river_change_m_per_hour": 0.20,
             "upstream_discharge_m3_per_s": 100.0,
             "station_id": "DEMO-01",
@@ -55,6 +55,10 @@ class RiskNotificationIntegrationTests(unittest.TestCase):
                     sent_count=1,
                 ),
             ) as mocked_send,
+            patch(
+                "app.services.risk_communication_service.settings.sms_simulator_enabled",
+                False,
+            ),
         ):
             response = self.client.post(
                 "/api/risk/evaluate",

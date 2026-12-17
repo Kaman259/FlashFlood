@@ -77,7 +77,7 @@ class FirestorePersistenceTests(unittest.TestCase):
         return RiskAssessmentRequest(
             live_rainfall_intensity_mm_per_hour=35.0,
             forecast_rainfall_intensity_mm_per_hour=40.0,
-            river_level_m=3.2,
+            river_level_m=91.43,
             river_change_m_per_hour=0.35,
             upstream_discharge_m3_per_s=500.0,
             station_id=station_id,
@@ -387,7 +387,7 @@ class RiskRoutePersistenceTests(unittest.TestCase):
         payload = {
             "live_rainfall_intensity_mm_per_hour": 35.0,
             "forecast_rainfall_intensity_mm_per_hour": 10.0,
-            "river_level_m": 3.2,
+            "river_level_m": 91.43,
             "river_change_m_per_hour": 0.20,
             "upstream_discharge_m3_per_s": 100.0,
             "station_id": "DEMO-01",

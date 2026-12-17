@@ -35,10 +35,14 @@ PROTOTYPE_THRESHOLDS = RiskThresholds(
         live_orange=30.0,
         live_red=50.0,
     ),
+    # River level uses the CWC Dikhow-at-Sivasagar gauge scale (metres, gauge datum):
+    # YELLOW = within 1 m below warning level, ORANGE = warning level, RED = danger level.
+    # Verify these on https://ffs.india-water.gov.in/ before submission.
+    # Discharge and rise-rate thresholds below remain demonstration values.
     river_level_m=SeverityThresholds(
-        yellow=2.0,
-        orange=3.0,
-        red=4.0,
+        yellow=90.40,
+        orange=91.40,
+        red=92.40,
     ),
     river_rise_m_per_hour=SeverityThresholds(
         yellow=0.10,

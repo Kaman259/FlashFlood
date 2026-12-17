@@ -1,6 +1,45 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 
+/* Reference gauge scale */
+.gauge-bar {
+  position: relative;
+  height: 14px;
+  margin-top: 0.5rem;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 30%);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 12%);
+}
+.gauge-bar > span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+.gauge-bar > span:first-child {
+  border-radius: 999px 0 0 999px;
+}
+.gauge-bar > span:nth-child(4) {
+  border-radius: 0 999px 999px 0;
+}
+.gauge-marker {
+  position: absolute;
+  top: -6px;
+  width: 6px;
+  height: 26px;
+  margin-left: -3px;
+  border-radius: 3px;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgb(76 194 255 / 45%);
+  transition: left 400ms ease;
+}
+.gauge-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.7rem;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
 /* Softer, higher-contrast slate scale (remaps every text-slate-* / border-slate-* class) */
 @theme {
   --color-slate-100: #f1f5fb;

@@ -32,13 +32,13 @@ Higher soil saturation increases runoff from rainfall; reservoir release adds
 stress directly. The resulting continuous values are:
 
 ```text
-river level       = round(1.0 + 3.6 * stress, 2) m
+river level       = piecewise interpolation of the CWC gauge scale (89.00 to 94.35 m)
 rise rate         = round(0.8 * stress ** 1.5, 2) m/hour
 upstream discharge = round(80 + 920 * stress, 1) m3/s
 ```
 
 For example, factors `45 mm/hour`, `70%`, and `30%` produce a stress index of
-`0.4664`, river level `2.68 m`, rise rate `0.25 m/hour`, and discharge
+`0.4664`, river level `91.27 m`, rise rate `0.25 m/hour`, and discharge
 `509.1 m3/s`.
 
 The displayed scenario is derived from stress:
@@ -105,10 +105,10 @@ FlashFlood currently uses deterministic simulated upstream river telemetry for d
 
 | Scenario | River level | Change rate | Upstream discharge |
 | --- | ---: | ---: | ---: |
-| normal | 1.20 m | 0.02 m/hour | 100 m3/s |
-| watch | 2.20 m | 0.15 m/hour | 250 m3/s |
-| moderate-surge | 3.20 m | 0.35 m/hour | 500 m3/s |
-| critical-surge | 4.40 m | 0.75 m/hour | 900 m3/s |
+| normal | 89.13 m | 0.02 m/hour | 100 m3/s |
+| watch | 90.42 m | 0.15 m/hour | 250 m3/s |
+| moderate-surge | 91.43 m | 0.35 m/hour | 500 m3/s |
+| critical-surge | 93.29 m | 0.75 m/hour | 900 m3/s |
 
 All values in this table are fixed simulated demonstration data.
 

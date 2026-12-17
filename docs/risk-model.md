@@ -85,12 +85,16 @@ The six-hour window is an explicit prototype choice and is not claimed to be sci
 
 See `docs/weather.md` for the exact Open-Meteo interval-selection and unit-conversion rules.
 
-## Demo-station river level
+## CWC gauge river level
 
-- GREEN: below 2.0 m
-- YELLOW: 2.0 to below 3.0 m
-- ORANGE: 3.0 to below 4.0 m
-- RED: 4.0 m or higher
+- GREEN: below 90.40 m
+- YELLOW: 90.40 m to below 91.40 m
+- ORANGE: 91.40 m to below 92.40 m
+- RED: 92.40 m or higher
+
+These thresholds use the CWC Dikhow-at-Sivasagar gauge scale and are displayed
+only as reference levels. The application telemetry level is simulated, while
+discharge and river-level-change thresholds remain demonstration values.
 
 ## River-level change
 

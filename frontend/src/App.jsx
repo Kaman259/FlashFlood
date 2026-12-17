@@ -6,6 +6,7 @@ import SmsFallbackStatus from "./components/communications/SmsFallbackStatus.jsx
 import EmergencyReportPanel from "./components/communications/EmergencyReportPanel.jsx";
 import RiskStatusCard from "./components/dashboard/RiskStatusCard.jsx";
 import RiverTelemetryCard from "./components/dashboard/RiverTelemetryCard.jsx";
+import GaugeReferenceCard from "./components/dashboard/GaugeReferenceCard.jsx";
 import SystemStatus from "./components/dashboard/SystemStatus.jsx";
 import WeatherCard from "./components/dashboard/WeatherCard.jsx";
 import { useCommandCenterData } from "./hooks/useCommandCenterData.js";
@@ -263,6 +264,8 @@ function App() {
               refreshIntervalMs={refreshIntervalMs}
             />
           </section>
+
+          <GaugeReferenceCard telemetry={telemetry} />
 
           <DemoScenarioControls
             factors={factors}

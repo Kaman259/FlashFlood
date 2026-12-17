@@ -76,7 +76,7 @@ function computeImpact(risk, telemetry) {
 
   const riverLevel = Number(telemetry?.river_level_m);
   const fromRiver = Number.isFinite(riverLevel)
-    ? (riverLevel - 1.0) / 3.6
+    ? (riverLevel - 89.0) / (94.35 - 89.0)
     : 0;
   const stress = Math.min(1, Math.max(LEVEL_FLOOR[level], fromRiver));
   const outerKm = 1.5 + 11.5 * stress;

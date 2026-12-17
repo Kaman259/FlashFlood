@@ -16,6 +16,24 @@ SCENARIO_FACTORS = {
     TelemetryScenario.CRITICAL_SURGE: (70.0, 90.0, 60.0),
 }
 
+# The simulated level passes exactly through the real gauge levels at the band edges.
+# (stress, level in metres): 0 = low flow, then yellow, warning, danger, highest flood level.
+_LEVEL_POINTS = [
+    (0.00, 89.00),
+    (0.25, 90.40),
+    (0.50, 91.40),
+    (0.75, 92.40),
+    (1.00, 94.35),
+]
+
+
+def _level_from_stress(stress: float) -> float:
+    stress = min(1.0, max(0.0, stress))
+    for (x0, y0), (x1, y1) in zip(_LEVEL_POINTS, _LEVEL_POINTS[1:]):
+        if stress <= x1:
+            return round(y0 + (y1 - y0) * (stress - x0) / (x1 - x0), 2)
+    return _LEVEL_POINTS[-1][1]
+
 
 def _label_for(stress: float) -> TelemetryScenario:
     if stress >= 0.75:
@@ -49,7 +67,7 @@ def factors_to_telemetry(
     return TelemetryRecord(
         timestamp=datetime.now(timezone.utc),
         station_id=SIMULATED_STATION_ID,
-        river_level_m=round(1.0 + 3.6 * stress, 2),
+        river_level_m=_level_from_stress(stress),
         river_change_m_per_hour=round(0.8 * stress**1.5, 2),
         upstream_discharge_m3_per_s=round(80 + 920 * stress, 1),
         scenario=_label_for(stress),

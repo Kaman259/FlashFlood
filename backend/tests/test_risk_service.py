@@ -35,7 +35,7 @@ class RiskServiceTests(unittest.TestCase):
         result = self.evaluate(
             live_rainfall=10.0,
             forecast_rainfall=10.0,
-            river_level=1.2,
+            river_level=89.13,
             river_change=0.02,
             discharge=100.0,
         )
@@ -126,7 +126,7 @@ class RiskServiceTests(unittest.TestCase):
 
     def test_exact_yellow_boundaries_for_non_rainfall_signals(self):
         cases = [
-            (2.0, 0.0, 0.0),
+            (90.40, 0.0, 0.0),
             (0.0, 0.10, 0.0),
             (0.0, 0.0, 200.0),
         ]
@@ -148,7 +148,7 @@ class RiskServiceTests(unittest.TestCase):
 
     def test_exact_orange_boundaries_for_non_rainfall_signals(self):
         cases = [
-            (3.0, 0.0, 0.0),
+            (91.40, 0.0, 0.0),
             (0.0, 0.30, 0.0),
             (0.0, 0.0, 400.0),
         ]
@@ -170,7 +170,7 @@ class RiskServiceTests(unittest.TestCase):
 
     def test_exact_red_boundaries_for_non_rainfall_signals(self):
         cases = [
-            (4.0, 0.0, 0.0),
+            (92.40, 0.0, 0.0),
             (0.0, 0.60, 0.0),
             (0.0, 0.0, 800.0),
         ]
@@ -192,9 +192,9 @@ class RiskServiceTests(unittest.TestCase):
 
     def test_values_just_below_non_rainfall_thresholds(self):
         cases = [
-            ((1.99, 0.0, 0.0), RiskLevel.GREEN, 0),
-            ((2.99, 0.0, 0.0), RiskLevel.YELLOW, 25),
-            ((3.99, 0.0, 0.0), RiskLevel.ORANGE, 50),
+            ((90.39, 0.0, 0.0), RiskLevel.GREEN, 0),
+            ((91.39, 0.0, 0.0), RiskLevel.YELLOW, 25),
+            ((92.39, 0.0, 0.0), RiskLevel.ORANGE, 50),
             ((0.0, 0.09, 0.0), RiskLevel.GREEN, 0),
             ((0.0, 0.29, 0.0), RiskLevel.YELLOW, 25),
             ((0.0, 0.59, 0.0), RiskLevel.ORANGE, 50),
@@ -216,9 +216,9 @@ class RiskServiceTests(unittest.TestCase):
 
     def test_values_just_above_non_rainfall_thresholds(self):
         cases = [
-            ((2.01, 0.0, 0.0), RiskLevel.YELLOW, 25),
-            ((3.01, 0.0, 0.0), RiskLevel.ORANGE, 50),
-            ((4.01, 0.0, 0.0), RiskLevel.RED, 75),
+            ((90.41, 0.0, 0.0), RiskLevel.YELLOW, 25),
+            ((91.41, 0.0, 0.0), RiskLevel.ORANGE, 50),
+            ((92.41, 0.0, 0.0), RiskLevel.RED, 75),
             ((0.0, 0.11, 0.0), RiskLevel.YELLOW, 25),
             ((0.0, 0.31, 0.0), RiskLevel.ORANGE, 50),
             ((0.0, 0.61, 0.0), RiskLevel.RED, 75),
@@ -304,7 +304,7 @@ class RiskServiceTests(unittest.TestCase):
         result = self.evaluate(
             live_rainfall=35.0,
             forecast_rainfall=10.0,
-            river_level=3.2,
+            river_level=91.43,
             river_change=0.20,
             discharge=100.0,
         )
@@ -314,7 +314,7 @@ class RiskServiceTests(unittest.TestCase):
 
     def test_three_yellow_signals_score_33(self):
         result = self.evaluate(
-            river_level=2.2,
+            river_level=90.57,
             river_change=0.15,
             discharge=250.0,
         )
@@ -324,7 +324,7 @@ class RiskServiceTests(unittest.TestCase):
 
     def test_three_orange_signals_score_66(self):
         result = self.evaluate(
-            river_level=3.2,
+            river_level=91.43,
             river_change=0.35,
             discharge=500.0,
         )
@@ -336,7 +336,7 @@ class RiskServiceTests(unittest.TestCase):
         result = self.evaluate(
             live_rainfall=55.0,
             forecast_rainfall=10.0,
-            river_level=3.2,
+            river_level=91.43,
             river_change=0.20,
             discharge=100.0,
         )
@@ -348,7 +348,7 @@ class RiskServiceTests(unittest.TestCase):
         result = self.evaluate(
             live_rainfall=55.0,
             forecast_rainfall=40.0,
-            river_level=4.5,
+            river_level=93.29,
             river_change=0.80,
             discharge=900.0,
         )
@@ -369,7 +369,7 @@ class RiskServiceTests(unittest.TestCase):
         request = RiskAssessmentRequest(
             live_rainfall_intensity_mm_per_hour=35.0,
             forecast_rainfall_intensity_mm_per_hour=40.0,
-            river_level_m=3.2,
+            river_level_m=91.43,
             river_change_m_per_hour=0.20,
             upstream_discharge_m3_per_s=500.0,
         )
